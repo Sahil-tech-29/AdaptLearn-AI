@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AdaptLearn AI{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 id="greetingText">Good morning! 👋</h1>
+        <p id="greetingSubtext">Here's your learning overview for today.</p>
+    </div>
+    <button class="btn-primary" onclick="window.location.href='/quiz'">Start Quiz ✏️</button>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-info">
+            <div class="stat-value" id="statMastered">—</div>
+            <div class="stat-label">Skills Mastered</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-info">
+            <div class="stat-value" id="statQuizzes">—</div>
+            <div class="stat-label">Quizzes Taken</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-info">
+            <div class="stat-value" id="statAccuracy">—</div>
+            <div class="stat-label">Quiz Accuracy</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-info">
+            <div class="stat-value" id="statStudyTime">—</div>
+            <div class="stat-label">Study Minutes</div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Grid -->
+<div class="dashboard-grid">
+    <!-- Dropout Risk Card -->
+    <div class="card risk-card">
+        <div class="card-header">
+            <h3>📉 Dropout Risk Score</h3>
+        </div>
+        <div class="risk-content">
+            <div class="risk-gauge-wrap">
+                <div class="risk-score-circle" id="riskCircle">
+                    <span id="riskPercent">—</span>
+                    <small>Risk</small>
+                </div>
+            </div>
+            <div class="risk-details">
+                <div class="risk-level-badge" id="riskBadge">Calculating...</div>
+                <div class="risk-stats">
+                    <div class="risk-stat"><span>Avg Mastery</span><strong id="rAvgMastery">—</strong></div>
+                    <div class="risk-stat"><span>At-Risk Skills</span><strong id="rAtRisk">—</strong></div>
+                    <div class="risk-stat"><span>Recent Sessions</span><strong id="rSessions">—</strong></div>
+                    <div class="risk-stat"><span>Recent Accuracy</span><strong id="rAccuracy">—</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mastery Progress -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🧠 Overall Mastery</h3>
+            <span id="overallMasteryPct" class="badge badge-blue">—%</span>
+        </div>
+        <div class="mastery-bar-wrap">
+            <div class="mastery-bar-bg">
+                <div class="mastery-bar-fill" id="overallMasteryBar" style="width:0%"></div>
+            </div>
+        </div>
+        <div class="topic-mastery-list" id="topicMasteryList">
+            <div class="loading-pulse">Loading topics...</div>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🗺️ Next Up — Recommended</h3>
+        </div>
+        <div id="recommendationsList">
+            <div class="loading-pulse">Loading recommendations...</div>
+        </div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🔔 Alerts & Interventions</h3>
+            <span class="badge badge-red" id="alertBadge" style="display:none"></span>
+        </div>
+        <div id="alertsList">
+            <div class="loading-pulse">Loading alerts...</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

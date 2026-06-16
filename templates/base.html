@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AdaptLearn AI{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+{% block navbar %}
+<nav class="navbar">
+    <div class="nav-brand">
+        <span class="brand-icon">🧠</span>
+        <span class="brand-name">AdaptLearn <span class="brand-ai">AI</span></span>
+    </div>
+    <div class="nav-links">
+        <a href="/dashboard" class="nav-link {% block nav_dashboard %}{% endblock %}">
+            <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="/learn" class="nav-link {% block nav_learn %}{% endblock %}">
+            <span class="nav-icon">📚</span> Learn
+        </a>
+        <a href="/quiz" class="nav-link {% block nav_quiz %}{% endblock %}">
+            <span class="nav-icon">✏️</span> Quiz
+        </a>
+        <a href="/mentor" class="nav-link {% block nav_mentor %}{% endblock %}">
+            <span class="nav-icon">🤖</span> AI Mentor
+        </a>
+    </div>
+    <div class="nav-user">
+        <span class="user-name" id="navUserName">Loading...</span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+</nav>
+{% endblock %}
+
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+{% block extra_js %}{% endblock %}
+
+<script>
+async function loadNavUser() {
+    try {
+        const res = await fetch('/api/me', { credentials: 'include' });
+        if (res.ok) {
+            const data = await res.json();
+            const el = document.getElementById('navUserName');
+            if (el) el.textContent = data.name.split(' ')[0];
+        }
+    } catch(e) {}
+}
+
+async function logout() {
+    await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+    window.location.href = '/login';
+}
+
+loadNavUser();
+</script>
+</body>
+</html>

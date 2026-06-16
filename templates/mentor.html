@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}AI Mentor — AdaptLearn AI{% endblock %}
+{% block nav_mentor %}active{% endblock %}
+
+{% block content %}
+<div class="mentor-layout">
+    <!-- Sidebar -->
+    <aside class="mentor-sidebar">
+        <div class="mentor-avatar">
+            <div class="avatar-circle">🤖</div>
+            <div>
+                <div class="avatar-name">Aria</div>
+                <div class="avatar-subtitle">Your AI Data Science Mentor</div>
+                <div class="avatar-model">Powered by Groq · LLaMA 3 70B</div>
+            </div>
+        </div>
+
+        <div class="mentor-actions">
+            <button class="sidebar-btn active" id="btnChat" onclick="showPanel('chat')">💬 Chat with Mentor</button>
+            <button class="sidebar-btn" id="btnPlan" onclick="showPanel('plan')">📅 Generate Study Plan</button>
+        </div>
+
+        <div class="quick-topics">
+            <div class="quick-title">Quick Ask</div>
+            <button class="quick-btn" onclick="quickAsk('Explain what overfitting is in simple terms')">What is overfitting?</button>
+            <button class="quick-btn" onclick="quickAsk('How do neural networks learn?')">How do neural nets learn?</button>
+            <button class="quick-btn" onclick="quickAsk('What is the difference between supervised and unsupervised learning?')">Supervised vs Unsupervised?</button>
+            <button class="quick-btn" onclick="quickAsk('Explain gradient descent step by step')">Explain gradient descent</button>
+            <button class="quick-btn" onclick="quickAsk('What Python libraries should I know for Data Science?')">Top DS Python libraries?</button>
+        </div>
+
+        <button class="btn-clear" onclick="clearChat()">🗑️ Clear Chat</button>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="mentor-main">
+        <!-- Chat Panel -->
+        <div class="mentor-panel" id="panelChat">
+            <div class="chat-header">
+                <h3>💬 Chat with Aria</h3>
+                <span class="online-badge">● Online</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message assistant-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-bubble">
+                        Hi! I'm Aria, your AI Data Science Mentor. I'm here to help you master any concept, answer your questions, and guide your learning journey. What would you like to explore today?
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <textarea id="chatInput" placeholder="Ask me anything about Data Science, ML, Python, Deep Learning..." rows="2"
+                    onkeydown="handleChatKey(event)"></textarea>
+                <button class="btn-send" id="sendBtn" onclick="sendMessage()">
+                    <span id="sendIcon">➤</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Study Plan Panel -->
+        <div class="mentor-panel" id="panelPlan" style="display:none">
+            <div class="chat-header">
+                <h3>📅 Personalized Study Plan</h3>
+            </div>
+            <div class="plan-intro">
+                <p>Aria will analyze your mastery profile and create a personalized 7-day study plan for you.</p>
+                <button class="btn-primary" id="generatePlanBtn" onclick="generatePlan()">
+                    Generate My Study Plan 🚀
+                </button>
+            </div>
+            <div id="studyPlanContent" class="study-plan-content" style="display:none"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/mentor.js') }}"></script>
+{% endblock %}

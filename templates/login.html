@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — AdaptLearn AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+<div class="auth-container">
+    <div class="auth-left">
+        <div class="auth-brand">
+            <span class="brand-icon-lg">🧠</span>
+            <h1>AdaptLearn <span class="brand-ai">AI</span></h1>
+            <p>Personalized Deep Learning Education Platform</p>
+        </div>
+        <div class="auth-features">
+            <div class="feature-item">
+                <span>🎯</span>
+                <span>Deep Knowledge Tracing — AI tracks your mastery in real time</span>
+            </div>
+            <div class="feature-item">
+                <span>🤖</span>
+                <span>AI Mentor powered by Groq — personalized guidance 24/7</span>
+            </div>
+            <div class="feature-item">
+                <span>📈</span>
+                <span>Adaptive Learning Paths — curriculum adjusts to your progress</span>
+            </div>
+            <div class="feature-item">
+                <span>⚠️</span>
+                <span>Early Warning System — intervention before you fall behind</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-right">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to continue your learning journey</p>
+
+            <div id="authError" class="alert alert-error hidden"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full" id="loginBtn">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>New to AdaptLearn?</span>
+            </div>
+            <a href="/register" class="btn-secondary btn-full">Create Account</a>
+
+            <div class="demo-hint">
+                <strong>Demo:</strong> Register a new account to explore all features.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const errEl = document.getElementById('authError');
+    errEl.classList.add('hidden');
+    btn.textContent = 'Signing in...';
+    btn.disabled = true;
+
+    try {
+        const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            })
+        });
+        const data = await res.json();
+        if (res.ok) {
+            window.location.href = '/dashboard';
+        } else {
+            errEl.textContent = data.error || 'Login failed';
+            errEl.classList.remove('hidden');
+            btn.textContent = 'Sign In';
+            btn.disabled = false;
+        }
+    } catch(e) {
+        errEl.textContent = 'Connection error. Please try again.';
+        errEl.classList.remove('hidden');
+        btn.textContent = 'Sign In';
+        btn.disabled = false;
+    }
+});
+</script>
+</body>
+</html>

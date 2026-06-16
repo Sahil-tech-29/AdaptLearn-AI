@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Learn — AdaptLearn AI{% endblock %}
+{% block nav_learn %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>📚 Learning Center</h1>
+        <p>Explore skills, track mastery, and get AI explanations</p>
+    </div>
+</div>
+
+<div class="learn-layout">
+    <!-- Sidebar: Topic Filter -->
+    <aside class="learn-sidebar">
+        <div class="sidebar-header">Topics</div>
+        <div id="topicFilter" class="topic-filter">
+            <button class="topic-btn active" data-topic="all">All Topics</button>
+        </div>
+        <div class="sidebar-legend">
+            <div class="legend-item"><span class="dot dot-mastered"></span> Mastered</div>
+            <div class="legend-item"><span class="dot dot-progress"></span> In Progress</div>
+            <div class="legend-item"><span class="dot dot-atrisk"></span> At Risk</div>
+            <div class="legend-item"><span class="dot dot-new"></span> Not Started</div>
+        </div>
+    </aside>
+
+    <!-- Main: Skills Grid -->
+    <div class="learn-main">
+        <div class="skills-grid" id="skillsGrid">
+            <div class="loading-pulse">Loading skills...</div>
+        </div>
+    </div>
+
+    <!-- Skill Detail Panel -->
+    <aside class="skill-detail-panel" id="skillDetailPanel" style="display:none">
+        <button class="panel-close" onclick="closeSkillPanel()">✕</button>
+        <div id="skillDetailContent"></div>
+    </aside>
+</div>
+
+<!-- AI Explanation Modal -->
+<div class="modal-overlay" id="explainModal" style="display:none">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="explainTitle">AI Explanation</h3>
+            <button onclick="closeModal('explainModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div id="explainContent" class="explanation-content">
+                <div class="loading-pulse">Generating explanation with Groq AI...</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/learn.js') }}"></script>
+{% endblock %}

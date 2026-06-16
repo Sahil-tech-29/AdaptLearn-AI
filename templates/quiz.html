@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Quiz — AdaptLearn AI{% endblock %}
+{% block nav_quiz %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>✏️ Skill Quiz</h1>
+        <p>Test your knowledge — AI updates your mastery after every answer</p>
+    </div>
+</div>
+
+<div class="quiz-layout">
+    <!-- Skill Selector -->
+    <div class="quiz-select-section" id="quizSelectSection">
+        <div class="card">
+            <h3>Choose a Skill to Quiz</h3>
+            <div class="quiz-skill-grid" id="quizSkillGrid">
+                <div class="loading-pulse">Loading skills...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Area -->
+    <div class="quiz-area" id="quizArea" style="display:none">
+        <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+        </div>
+        <div class="quiz-meta">
+            <span id="quizSkillName" class="quiz-skill-tag"></span>
+            <span id="quizCounter" class="quiz-counter">Question 1 of 5</span>
+            <div class="quiz-timer" id="quizTimer">⏱ 00:00</div>
+        </div>
+
+        <div class="card quiz-question-card">
+            <div class="question-number" id="questionNumber">Q1</div>
+            <div class="question-text" id="questionText">Loading...</div>
+            <div class="options-grid" id="optionsGrid"></div>
+            <button class="btn-primary btn-next" id="nextBtn" style="display:none" onclick="nextQuestion()">
+                Next Question →
+            </button>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div class="quiz-results" id="quizResults" style="display:none">
+        <div class="card results-card">
+            <div class="results-header">
+                <div class="results-emoji" id="resultsEmoji">🎉</div>
+                <h2 id="resultsTitle">Quiz Complete!</h2>
+                <div class="results-score" id="resultsScore">—</div>
+            </div>
+
+            <div class="results-mastery-update">
+                <h4>Knowledge Update</h4>
+                <div class="mastery-update-bar">
+                    <div class="mastery-label">New Mastery Level</div>
+                    <div class="mastery-bar-bg">
+                        <div class="mastery-bar-fill result-bar" id="resultsMasteryBar" style="width:0%"></div>
+                    </div>
+                    <div class="mastery-pct" id="resultsMasteryPct">—</div>
+                </div>
+            </div>
+
+            <div class="results-answers" id="resultsAnswers"></div>
+
+            <div class="results-recommendations">
+                <h4>📌 Recommended Next</h4>
+                <div id="resultsRecs"></div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn-primary" onclick="retakeQuiz()">Retake Quiz</button>
+                <button class="btn-secondary" onclick="backToSelect()">Choose Another Skill</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}
